@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "modid",
+	"id": "fakepixelrarityglow",
 	"version": "${version}",
-	"name": "Example Mod",
+	"name": "Fakepixel Rarity Glow",
 	"description": "This is an example description! Tell everyone what your mod is about!",
 	"authors": [
 		"Me!"
@@ -16,10 +16,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.example.ExampleMod"
+			"com.example.fakepixelrarityglow.FakepixelRarityGlow"
 		],
 		"client": [
-			"com.example.client.ExampleModClient"
+			"com.example.fakepixelrarityglow.FakepixelRarityGlowClient"
 		]
 	},
 	"mixins": [
@@ -31,8 +31,8 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.1.2",
-		"java": ">=25",
+		"minecraft": "1.20.1",
+		"java": ">=17",
 		"fabric-api": "*"
 	}
 }
