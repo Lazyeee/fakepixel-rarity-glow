@@ -1,14 +1,15 @@
 {
-	"required": true,
-	"package": "com.example.client.mixin",
-	"compatibilityLevel": "JAVA_17",
-	"client": [
-		"ItemRarityGlowMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+"required": true,
+"package": "com.example.client.mixin",
+"compatibilityLevel": "JAVA_17",
+"client": [
+"ItemRarityGlowMixin",
+"HotbarRarityGlowMixin"
+],
+"injectors": {
+"defaultRequire": 1
+},
+"overwrites": {
+"requireAnnotations": true
+}
 }

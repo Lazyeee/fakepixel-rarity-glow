@@ -1,0 +1,13 @@
+{
+	"key.fakepixelrarityglow.openconfig": "Open Rarity Glow Config",
+	"key.fakepixelrarityglow.toggleglow": "Toggle Rarity Glow",
+	"category.fakepixelrarityglow": "Fakepixel Rarity Glow",
+
+	"text.autoconfig.fakepixelrarityglow.title": "Fakepixel Rarity Glow Config",
+	"text.autoconfig.fakepixelrarityglow.option.opacityPercent": "Glow Opacity (%)",
+	"text.autoconfig.fakepixelrarityglow.option.opacityPercent.@Tooltip": "How transparent the rarity glow overlay is, from 0 (invisible) to 100 (fully solid).",
+	"text.autoconfig.fakepixelrarityglow.option.debugMode": "Debug Mode",
+	"text.autoconfig.fakepixelrarityglow.option.debugMode.@Tooltip": "When enabled, prints extra rarity detection info to help troubleshoot issues.",
+	"text.autoconfig.fakepixelrarityglow.option.glowEnabled": "Enable Rarity Glow",
+	"text.autoconfig.fakepixelrarityglow.option.glowEnabled.@Tooltip": "Turns the entire rarity glow overlay on or off."
+}
