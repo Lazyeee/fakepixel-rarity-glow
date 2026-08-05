@@ -5,9 +5,13 @@ import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 
 public class FakepixelRarityGlow implements ModInitializer {
-@Override
-public void onInitialize() {
-AutoConfig.register(ModConfig.class, GsonConfigSerializer::new);
-System.out.println("[FakepixelRarityGlow] Mod loaded!");
-}
+
+        public static ModConfig CONFIG;
+
+        @Override
+        public void onInitialize() {
+                AutoConfig.register(ModConfig.class, GsonConfigSerializer::new);
+                CONFIG = AutoConfig.getConfigHolder(ModConfig.class).getConfig();
+                System.out.println("[FakepixelRarityGlow] Mod loaded!");
+        }
 }
