@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.example.client.fakepixelrarityglow.ChronomatronSolver;
 import com.example.client.fakepixelrarityglow.ModLog;
+import com.example.fakepixelrarityglow.FakepixelRarityGlow;
 
 @Mixin(HandledScreen.class)
 public class ChronomatronSolverMixin {
@@ -24,6 +25,8 @@ public class ChronomatronSolverMixin {
         private static final int CHEST_CLOCK_SLOT = 49;
         private static boolean tickHookRegistered = false;
         private static boolean wasClockPresent = true;
+
+        private static final long MIN_CLICK_DELAY_MS = 250;
 
         private static boolean isNoteSlot(int slotId) {
                 return slotId >= 9 && slotId <= 37;
@@ -89,6 +92,37 @@ public class ChronomatronSolverMixin {
                                         ModLog.log("[REVEAL] recorded new note item=" + glintItem
                                                         + " slot=" + glintSlot
                                                         + " sequence=" + SOLVER.getSequenceSnapshot());
+                                }
+                        }
+
+                        // --- auto-click ---
+                        if (FakepixelRarityGlow.CONFIG.chronomatronAutoSolve
+                                        && SOLVER.getState() == ChronomatronSolver.State.SHOW) {
+
+                                long now = System.currentTimeMillis();
+
+                                if (SOLVER.shouldAutoClickNow(now, MIN_CLICK_DELAY_MS)) {
+                                        String expected = SOLVER.getExpectedColor();
+                                        int targetSlot = -1;
+                                        for (int i = 9; i <= 37 && i < slots.size(); i++) {
+                                                ItemStack stack = slots.get(i).getStack();
+                                                if (!stack.isEmpty() && expected.equals(ChronomatronSolver.colorFamily(stack.getItem()))) {
+                                                        targetSlot = i;
+                                                        break;
+                                                }
+                                        }
+
+                                        if (targetSlot != -1 && client.player != null && client.interactionManager != null) {
+                                                int syncId = screen.getScreenHandler().syncId;
+                                                client.interactionManager.clickSlot(syncId, targetSlot, 0, SlotActionType.PICKUP, client.player);
+                                                SOLVER.markAutoClicked(now);
+                                                // clickSlot bypasses our own onMouseClick Mixin (that hook only fires for
+                                                // real mouse-triggered clicks), so we must advance the solver ourselves -
+                                                // we know this click is correct since we specifically searched for it.
+                                                SOLVER.advance();
+                                                ModLog.log("[AUTOCLICK] fired click on slot=" + targetSlot + " expected=" + expected
+                                                                + " -> solvedCount now " + SOLVER.getSolvedCount());
+                                        }
                                 }
                         }
                 });

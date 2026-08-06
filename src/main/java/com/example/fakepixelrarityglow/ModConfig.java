@@ -23,6 +23,9 @@ public class ModConfig implements ConfigData {
     public boolean chronomatronMispressBlock = false;
 
     @ConfigEntry.Gui.Tooltip
+    public boolean chronomatronAutoSolve = false;
+
+    @ConfigEntry.Gui.Tooltip
     public boolean goldenEnchantsEnabled = true;
 
     @ConfigEntry.Gui.Tooltip

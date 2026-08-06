@@ -20,6 +20,10 @@ public class ChronomatronSolver {
         private int currentGlintSlot = -1;
         private boolean active = false;
 
+        // --- auto-click tracking ---
+        private int lastAutoClickedSolvedCount = -1;
+        private long lastAutoClickTimeMs = 0;
+
         public boolean isActive() {
                 return active;
         }
@@ -37,6 +41,8 @@ public class ChronomatronSolver {
                 solvedCount = 0;
                 replayPosition = 0;
                 currentGlintSlot = -1;
+                lastAutoClickedSolvedCount = -1;
+                lastAutoClickTimeMs = 0;
         }
 
         public State getState() {
@@ -47,11 +53,13 @@ public class ChronomatronSolver {
                 state = State.REMEMBER;
                 replayPosition = 0;
                 currentGlintSlot = -1;
+                lastAutoClickedSolvedCount = -1;
         }
 
         public void beginSolvePhase() {
                 state = State.SHOW;
                 solvedCount = 0;
+                lastAutoClickedSolvedCount = -1;
         }
 
         public void onTickReveal(int glintSlot, Item glintItem) {
@@ -104,6 +112,37 @@ public class ChronomatronSolver {
 
         public String getSequenceSnapshot() {
                 return sequence.toString();
+        }
+
+        /**
+         * Whether the auto-clicker should fire a click right now. True only if:
+         * - we're in SHOW state with a known expected note
+         * - we have NOT already auto-clicked for this exact solvedCount value
+         * - at least minDelayMs has passed since our last auto-click (paces clicks,
+         *   avoids spamming even when not laggy)
+         */
+        public boolean shouldAutoClickNow(long nowMs, long minDelayMs) {
+                if (state != State.SHOW) return false;
+                if (getExpectedColor() == null) return false;
+                if (lastAutoClickedSolvedCount == solvedCount) return false;
+                if (nowMs - lastAutoClickTimeMs < minDelayMs) return false;
+                return true;
+        }
+
+        /** Call immediately after firing an auto-click, to record it. */
+        public void markAutoClicked(long nowMs) {
+                lastAutoClickedSolvedCount = solvedCount;
+                lastAutoClickTimeMs = nowMs;
+        }
+
+        /** How long (ms) since the last auto-click was fired - for the safety timeout check. */
+        public long msSinceLastAutoClick(long nowMs) {
+                return nowMs - lastAutoClickTimeMs;
+        }
+
+        /** Whether we're currently "waiting" on a fired click to be confirmed (solvedCount hasn't moved yet). */
+        public boolean isWaitingOnAutoClickConfirmation() {
+                return lastAutoClickedSolvedCount == solvedCount && lastAutoClickedSolvedCount != -1;
         }
 
         public static String colorFamily(Item item) {
