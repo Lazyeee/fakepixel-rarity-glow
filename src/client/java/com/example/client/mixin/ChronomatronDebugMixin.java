@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.example.fakepixelrarityglow.FakepixelRarityGlow;
+import com.example.faketils.FakepixelRarityGlow;
 
 @Mixin(HandledScreen.class)
 public class ChronomatronDebugMixin {
@@ -18,13 +18,13 @@ public class ChronomatronDebugMixin {
         private static boolean tickHookRegistered = false;
         private static int tickCounter = 0;
 
-        private static boolean fakepixelrarityglow$chronoDebugOn() {
+        private static boolean faketils$chronoDebugOn() {
                 return FakepixelRarityGlow.CONFIG.verboseDebugLogging;
         }
 
         @Inject(method = "init", at = @At("TAIL"))
-        private void fakepixelrarityglow$registerDebugTick(CallbackInfo ci) {
-                if (fakepixelrarityglow$chronoDebugOn()) {
+        private void faketils$registerDebugTick(CallbackInfo ci) {
+                if (faketils$chronoDebugOn()) {
                         HandledScreen<?> screen = (HandledScreen<?>) (Object) this;
                         String initTitle = screen.getTitle().getString();
                         System.out.println("[CHRONO-DEBUG] init() injection fired, title=[" + initTitle + "], alreadyRegistered=" + tickHookRegistered);
@@ -33,10 +33,10 @@ public class ChronomatronDebugMixin {
                 if (tickHookRegistered) return;
                 tickHookRegistered = true;
 
-                if (fakepixelrarityglow$chronoDebugOn()) System.out.println("[CHRONO-DEBUG] registering tick hook now");
+                if (faketils$chronoDebugOn()) System.out.println("[CHRONO-DEBUG] registering tick hook now");
 
                 ClientTickEvents.END_CLIENT_TICK.register(client -> {
-                        if (!fakepixelrarityglow$chronoDebugOn()) return;
+                        if (!faketils$chronoDebugOn()) return;
 
                         Screen current = client.currentScreen;
                         if (!(current instanceof HandledScreen<?> tickScreen)) return;

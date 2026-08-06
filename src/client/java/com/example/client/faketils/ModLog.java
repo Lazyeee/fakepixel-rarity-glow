@@ -1,4 +1,4 @@
-package com.example.client.fakepixelrarityglow;
+package com.example.client.faketils;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -10,7 +10,7 @@ import java.time.format.DateTimeFormatter;
 
 public class ModLog {
 
-        private static final Path LOG_PATH = Path.of("config", "fakepixelrarityglow", "debug.log");
+        private static final Path LOG_PATH = Path.of("config", "faketils", "debug.log");
         private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
         private static boolean initialized = false;
 

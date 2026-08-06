@@ -1,4 +1,4 @@
-package com.example.client.fakepixelrarityglow;
+package com.example.client.faketils;
 
 public class PlayerStats {
 

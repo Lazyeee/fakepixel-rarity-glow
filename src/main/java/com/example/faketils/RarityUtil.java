@@ -1,4 +1,4 @@
-package com.example.fakepixelrarityglow;
+package com.example.faketils;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;

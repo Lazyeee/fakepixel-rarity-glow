@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.example.client.fakepixelrarityglow.SuperpairsSolver;
-import com.example.fakepixelrarityglow.FakepixelRarityGlow;
+import com.example.client.faketils.SuperpairsSolver;
+import com.example.faketils.FakepixelRarityGlow;
 
 @Mixin(HandledScreen.class)
 public class SuperpairsSolverMixin {
@@ -26,7 +26,7 @@ public class SuperpairsSolverMixin {
 
         private static boolean tickHookRegistered = false;
 
-        private static boolean fakepixelrarityglow$superpairsDebugOn() {
+        private static boolean faketils$superpairsDebugOn() {
                 return FakepixelRarityGlow.CONFIG.verboseDebugLogging;
         }
 
@@ -35,11 +35,11 @@ public class SuperpairsSolverMixin {
         }
 
         @Inject(method = "init", at = @At("TAIL"))
-        private void fakepixelrarityglow$registerSuperpairsTickHook(CallbackInfo ci) {
+        private void faketils$registerSuperpairsTickHook(CallbackInfo ci) {
                 if (tickHookRegistered) return;
                 tickHookRegistered = true;
 
-                if (fakepixelrarityglow$superpairsDebugOn()) System.out.println("[SUPERPAIRS-INIT-DEBUG] registering tick hook");
+                if (faketils$superpairsDebugOn()) System.out.println("[SUPERPAIRS-INIT-DEBUG] registering tick hook");
 
                 ClientTickEvents.END_CLIENT_TICK.register(client -> {
                         try {
@@ -51,14 +51,14 @@ public class SuperpairsSolverMixin {
                                 String title = screen.getTitle().getString();
 
                                 if (!title.startsWith("Superpairs") || title.contains("Stakes")) {
-                                        if (SOLVER.isActive() && fakepixelrarityglow$superpairsDebugOn()) {
+                                        if (SOLVER.isActive() && faketils$superpairsDebugOn()) {
                                                 System.out.println("[SUPERPAIRS-TICK-DEBUG] deactivating, left screen (title=" + title + ")");
                                         }
                                         SOLVER.setActive(false);
                                         return;
                                 }
 
-                                if (!SOLVER.isActive() && fakepixelrarityglow$superpairsDebugOn()) {
+                                if (!SOLVER.isActive() && faketils$superpairsDebugOn()) {
                                         System.out.println("[SUPERPAIRS-TICK-DEBUG] activating, title=" + title);
                                 }
                                 SOLVER.setActive(true);
@@ -70,11 +70,11 @@ public class SuperpairsSolverMixin {
                                 }
                                 SOLVER.onTick(gridSnapshot);
 
-                                if (fakepixelrarityglow$superpairsDebugOn() && client.player != null && client.player.age % 20 == 0) {
+                                if (faketils$superpairsDebugOn() && client.player != null && client.player.age % 20 == 0) {
                                         System.out.println("[SUPERPAIRS-TICK-DEBUG] alive, knownCount=" + SOLVER.getKnownCount());
                                 }
                         } catch (Throwable t) {
-                                if (fakepixelrarityglow$superpairsDebugOn()) {
+                                if (faketils$superpairsDebugOn()) {
                                         System.out.println("[SUPERPAIRS-TICK-ERROR] exception in tick lambda: " + t);
                                         t.printStackTrace();
                                 }
@@ -83,7 +83,7 @@ public class SuperpairsSolverMixin {
         }
 
         @Inject(method = "drawSlot", at = @At("HEAD"))
-        private void fakepixelrarityglow$highlightSuperpairs(DrawContext context, Slot slot, CallbackInfo ci) {
+        private void faketils$highlightSuperpairs(DrawContext context, Slot slot, CallbackInfo ci) {
                 if (!SOLVER.isActive()) return;
                 if (!isGridSlot(slot.id)) return;
 

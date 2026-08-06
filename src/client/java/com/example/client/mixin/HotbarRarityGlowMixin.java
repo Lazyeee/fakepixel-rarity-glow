@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.example.fakepixelrarityglow.RarityUtil;
+import com.example.faketils.RarityUtil;
 
 @Mixin(InGameHud.class)
 public class HotbarRarityGlowMixin {
@@ -18,7 +18,7 @@ public class HotbarRarityGlowMixin {
 method = "renderHotbarItem(Lnet/minecraft/client/gui/DrawContext;IIFLnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/item/ItemStack;I)V",
 at = @At("HEAD")
 )
-private void fakepixelrarityglow$drawHotbarGlow(DrawContext context, int x, int y, float tickDelta, PlayerEntity player, ItemStack stack, int seed, CallbackInfo ci) {
+private void faketils$drawHotbarGlow(DrawContext context, int x, int y, float tickDelta, PlayerEntity player, ItemStack stack, int seed, CallbackInfo ci) {
 int color = RarityUtil.getRarityColor(stack);
 if (color != 0) {
 context.fill(x, y, x + 16, y + 16, color);

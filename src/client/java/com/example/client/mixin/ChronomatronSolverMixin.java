@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.example.client.fakepixelrarityglow.ChronomatronSolver;
-import com.example.client.fakepixelrarityglow.ModLog;
-import com.example.fakepixelrarityglow.FakepixelRarityGlow;
+import com.example.client.faketils.ChronomatronSolver;
+import com.example.client.faketils.ModLog;
+import com.example.faketils.FakepixelRarityGlow;
 
 @Mixin(HandledScreen.class)
 public class ChronomatronSolverMixin {
@@ -33,7 +33,7 @@ public class ChronomatronSolverMixin {
         }
 
         @Inject(method = "init", at = @At("TAIL"))
-        private void fakepixelrarityglow$registerTickHook(CallbackInfo ci) {
+        private void faketils$registerTickHook(CallbackInfo ci) {
                 if (tickHookRegistered) return;
                 tickHookRegistered = true;
 
@@ -133,7 +133,7 @@ public class ChronomatronSolverMixin {
                 at = @At("HEAD"),
                 cancellable = true
         )
-        private void fakepixelrarityglow$onSlotClicked(Slot slot, int slotId, int button, SlotActionType actionType, CallbackInfo ci) {
+        private void faketils$onSlotClicked(Slot slot, int slotId, int button, SlotActionType actionType, CallbackInfo ci) {
                 if (!SOLVER.isActive()) return;
                 if (SOLVER.getState() != ChronomatronSolver.State.SHOW) return;
                 if (!isNoteSlot(slotId)) return;
@@ -143,7 +143,7 @@ public class ChronomatronSolverMixin {
                 boolean correct = SOLVER.matchesExpected(clickedItem);
 
                 if (!correct) {
-                        boolean blockEnabled = com.example.fakepixelrarityglow.FakepixelRarityGlow.CONFIG.chronomatronMispressBlock;
+                        boolean blockEnabled = com.example.faketils.FakepixelRarityGlow.CONFIG.chronomatronMispressBlock;
                         ModLog.log("[CLICK] " + (blockEnabled ? "BLOCKED" : "WOULD-BLOCK")
                                         + " slotId=" + slotId + " clickedItem=" + clickedItem
                                         + " expected=" + SOLVER.getExpectedColor());
@@ -160,7 +160,7 @@ public class ChronomatronSolverMixin {
         }
 
         @Inject(method = "drawSlot", at = @At("HEAD"))
-        private void fakepixelrarityglow$highlightNote(DrawContext context, Slot slot, CallbackInfo ci) {
+        private void faketils$highlightNote(DrawContext context, Slot slot, CallbackInfo ci) {
                 if (!SOLVER.isActive()) return;
                 if (SOLVER.getState() != ChronomatronSolver.State.SHOW) return;
                 if (!isNoteSlot(slot.id)) return;

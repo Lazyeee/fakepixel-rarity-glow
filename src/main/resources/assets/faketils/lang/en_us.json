@@ -1,0 +1,60 @@
+{
+        "key.faketils.openconfig": "Open Rarity Glow Config",
+        "key.faketils.toggleglow": "Toggle Rarity Glow",
+        "category.faketils": "Fakepixel Rarity Glow",
+
+        "text.autoconfig.faketils.title": "Fakepixel Rarity Glow Config",
+        "text.autoconfig.faketils.option.opacityPercent": "Glow Opacity (%)",
+        "text.autoconfig.faketils.option.opacityPercent.@Tooltip": "How transparent the rarity glow overlay is, from 0 (invisible) to 100 (fully solid).",
+        "text.autoconfig.faketils.option.debugMode": "Debug Mode",
+        "text.autoconfig.faketils.option.debugMode.@Tooltip": "When enabled, prints extra rarity detection info to help troubleshoot issues.",
+        "text.autoconfig.faketils.option.verboseDebugLogging": "Verbose Debug Logging",
+        "text.autoconfig.faketils.option.verboseDebugLogging.@Tooltip": "Enables raw console debug spam for Chronomatron/Superpairs diagnostics. Keep OFF during normal play to avoid a huge latest.log.",
+        "text.autoconfig.faketils.option.glowEnabled": "Enable Rarity Glow",
+        "text.autoconfig.faketils.option.glowEnabled.@Tooltip": "Turns the entire rarity glow overlay on or off.",
+        "text.autoconfig.faketils.option.chronomatronMispressBlock": "Chronomatron Mispress Block",
+        "text.autoconfig.faketils.option.chronomatronMispressBlock.@Tooltip": "Blocks clicks on the wrong Chronomatron slot so a mispress can't fail the game. Disable if the highlight is landing on the wrong note.",
+        "text.autoconfig.faketils.option.chronomatronAutoSolve": "Chronomatron Auto-Solve",
+        "text.autoconfig.faketils.option.chronomatronAutoSolve.@Tooltip": "Automatically clicks the correct note during SHOW phase. Waits for each click to be confirmed before clicking the next, so it self-paces around lag.",
+
+        "text.autoconfig.faketils.option.goldenEnchantsEnabled": "Golden Max Enchants",
+        "text.autoconfig.faketils.option.goldenEnchantsEnabled.@Tooltip": "Colors enchantment tooltip lines gold when they're at their maximum possible level.",
+
+        "text.autoconfig.faketils.option.statBarsEnabled": "Enable Stat Bars",
+        "text.autoconfig.faketils.option.statBarsEnabled.@Tooltip": "Replaces vanilla health/hunger/armor/xp with custom Skyblock stat bars.",
+
+        "text.autoconfig.faketils.option.healthBarEnabled": "Show Health Bar",
+        "text.autoconfig.faketils.option.healthBarEnabled.@Tooltip": "Toggles the health bar on or off.",
+        "text.autoconfig.faketils.option.healthBarX": "Health Bar X",
+        "text.autoconfig.faketils.option.healthBarX.@Tooltip": "Horizontal position of the health bar in pixels.",
+        "text.autoconfig.faketils.option.healthBarY": "Health Bar Y",
+        "text.autoconfig.faketils.option.healthBarY.@Tooltip": "Vertical position of the health bar in pixels. Negative values are measured from the bottom of the screen.",
+
+        "text.autoconfig.faketils.option.manaBarEnabled": "Show Mana Bar",
+        "text.autoconfig.faketils.option.manaBarEnabled.@Tooltip": "Toggles the mana bar on or off.",
+        "text.autoconfig.faketils.option.manaBarX": "Mana Bar X",
+        "text.autoconfig.faketils.option.manaBarX.@Tooltip": "Horizontal position of the mana bar in pixels.",
+        "text.autoconfig.faketils.option.manaBarY": "Mana Bar Y",
+        "text.autoconfig.faketils.option.manaBarY.@Tooltip": "Vertical position of the mana bar in pixels. Negative values are measured from the bottom of the screen.",
+
+        "text.autoconfig.faketils.option.defenceBarEnabled": "Show Defense Bar",
+        "text.autoconfig.faketils.option.defenceBarEnabled.@Tooltip": "Toggles the defense bar on or off.",
+        "text.autoconfig.faketils.option.defenceBarX": "Defense Bar X",
+        "text.autoconfig.faketils.option.defenceBarX.@Tooltip": "Horizontal position of the defense bar in pixels.",
+        "text.autoconfig.faketils.option.defenceBarY": "Defense Bar Y",
+        "text.autoconfig.faketils.option.defenceBarY.@Tooltip": "Vertical position of the defense bar in pixels. Negative values are measured from the bottom of the screen.",
+
+        "text.autoconfig.faketils.option.expBarEnabled": "Show Experience Bar",
+        "text.autoconfig.faketils.option.expBarEnabled.@Tooltip": "Toggles the experience bar on or off.",
+        "text.autoconfig.faketils.option.expBarX": "Experience Bar X",
+        "text.autoconfig.faketils.option.expBarX.@Tooltip": "Horizontal position of the experience bar in pixels.",
+        "text.autoconfig.faketils.option.expBarY": "Experience Bar Y",
+        "text.autoconfig.faketils.option.expBarY.@Tooltip": "Vertical position of the experience bar in pixels. Negative values are measured from the bottom of the screen.",
+
+        "text.autoconfig.faketils.option.speedBarEnabled": "Show Speed Bar",
+        "text.autoconfig.faketils.option.speedBarEnabled.@Tooltip": "Toggles the speed bar on or off.",
+        "text.autoconfig.faketils.option.speedBarX": "Speed Bar X",
+        "text.autoconfig.faketils.option.speedBarX.@Tooltip": "Horizontal position of the speed bar in pixels.",
+        "text.autoconfig.faketils.option.speedBarY": "Speed Bar Y",
+        "text.autoconfig.faketils.option.speedBarY.@Tooltip": "Vertical position of the speed bar in pixels. Negative values are measured from the bottom of the screen."
+}

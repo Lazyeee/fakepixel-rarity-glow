@@ -1,10 +1,10 @@
-package com.example.fakepixelrarityglow;
+package com.example.faketils;
 
 import me.shedaniel.autoconfig.ConfigData;
 import me.shedaniel.autoconfig.annotation.Config;
 import me.shedaniel.autoconfig.annotation.ConfigEntry;
 
-@Config(name = "fakepixelrarityglow")
+@Config(name = "faketils")
 public class ModConfig implements ConfigData {
 
     @ConfigEntry.Gui.Tooltip

@@ -1,4 +1,4 @@
-package com.example.fakepixelrarityglow;
+package com.example.faketils;
 
 import net.fabricmc.api.ModInitializer;
 import me.shedaniel.autoconfig.AutoConfig;

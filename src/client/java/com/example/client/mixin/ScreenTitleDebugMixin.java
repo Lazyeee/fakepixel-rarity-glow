@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.example.fakepixelrarityglow.FakepixelRarityGlow;
+import com.example.faketils.FakepixelRarityGlow;
 
 @Mixin(HandledScreen.class)
 public class ScreenTitleDebugMixin {
@@ -18,13 +18,13 @@ public class ScreenTitleDebugMixin {
         private static boolean hoverHookRegistered = false;
         private static String lastLoggedState = "";
 
-        private static boolean fakepixelrarityglow$titleDebugOn() {
+        private static boolean faketils$titleDebugOn() {
                 return FakepixelRarityGlow.CONFIG.verboseDebugLogging;
         }
 
         @Inject(method = "init", at = @At("TAIL"))
-        private void fakepixelrarityglow$logAnyScreenTitle(CallbackInfo ci) {
-                if (fakepixelrarityglow$titleDebugOn()) {
+        private void faketils$logAnyScreenTitle(CallbackInfo ci) {
+                if (faketils$titleDebugOn()) {
                         HandledScreen<?> screen = (HandledScreen<?>) (Object) this;
                         String title = screen.getTitle().getString();
                         System.out.println("[TITLE-DEBUG] opened screen, title=[" + title + "] length=" + title.length());
@@ -33,10 +33,10 @@ public class ScreenTitleDebugMixin {
                 if (hoverHookRegistered) return;
                 hoverHookRegistered = true;
 
-                if (fakepixelrarityglow$titleDebugOn()) System.out.println("[TITLE-DEBUG] registering hover-tracking tick hook");
+                if (faketils$titleDebugOn()) System.out.println("[TITLE-DEBUG] registering hover-tracking tick hook");
 
                 ClientTickEvents.END_CLIENT_TICK.register(client -> {
-                        if (!fakepixelrarityglow$titleDebugOn()) return;
+                        if (!faketils$titleDebugOn()) return;
 
                         Screen current = client.currentScreen;
                         if (!(current instanceof HandledScreen<?> hoverScreen)) return;

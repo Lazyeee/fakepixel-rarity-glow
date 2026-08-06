@@ -1,4 +1,4 @@
-package com.example.client.fakepixelrarityglow;
+package com.example.client.faketils;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -11,7 +11,7 @@ import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
 import me.shedaniel.autoconfig.AutoConfig;
-import com.example.fakepixelrarityglow.ModConfig;
+import com.example.faketils.ModConfig;
 
 import java.util.List;
 
@@ -37,17 +37,17 @@ lines.set(i, recolored);
 });
 
 openConfigKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-"key.fakepixelrarityglow.openconfig",
+"key.faketils.openconfig",
 InputUtil.Type.KEYSYM,
 GLFW.GLFW_KEY_UNKNOWN,
-"category.fakepixelrarityglow"
+"category.faketils"
 ));
 
 toggleGlowKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-"key.fakepixelrarityglow.toggleglow",
+"key.faketils.toggleglow",
 InputUtil.Type.KEYSYM,
 GLFW.GLFW_KEY_UNKNOWN,
-"category.fakepixelrarityglow"
+"category.faketils"
 ));
 
 ClientTickEvents.END_CLIENT_TICK.register(client -> {

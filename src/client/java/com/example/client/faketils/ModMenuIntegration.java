@@ -1,4 +1,4 @@
-package com.example.fakepixelrarityglow;
+package com.example.faketils;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
