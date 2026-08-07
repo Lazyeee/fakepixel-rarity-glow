@@ -9,7 +9,8 @@
                 "ChronomatronDebugMixin",
                 "ScreenTitleDebugMixin",
                 "SuperpairsSolverMixin",
-                "StatBarsHudMixin"
+                "StatBarsHudMixin",
+                "FullBlockHitboxMixin"
         ],
         "injectors": {
                 "defaultRequire": 1

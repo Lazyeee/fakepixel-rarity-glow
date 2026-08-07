@@ -26,7 +26,20 @@ public class ChronomatronSolverMixin {
         private static boolean tickHookRegistered = false;
         private static boolean wasClockPresent = true;
 
-        private static final long MIN_CLICK_DELAY_MS = 250;
+        // Increased from 250ms - at higher rounds the grid takes longer to
+        // settle after a click, and clicking too soon can catch a stale/
+        // transitional state, causing wrong-color clicks ("mixed colors").
+        private static final long MIN_CLICK_DELAY_MS = 500;
+
+        // Require the expected color's target slot to be seen consistently
+        // for this many consecutive ticks before we trust it enough to
+        // click - filters out a single-tick glitch right after a previous
+        // click where the grid hasn't fully updated yet.
+        private static final int REQUIRED_STABLE_TICKS = 3;
+
+        private static int stableTickCount = 0;
+        private static String lastSeenExpected = null;
+        private static int lastSeenTargetSlot = -1;
 
         private static boolean isNoteSlot(int slotId) {
                 return slotId >= 9 && slotId <= 37;
@@ -66,9 +79,15 @@ public class ChronomatronSolverMixin {
 
                         if (isClock && !wasClockPresent) {
                                 SOLVER.beginSolvePhase();
+                                stableTickCount = 0;
+                                lastSeenExpected = null;
+                                lastSeenTargetSlot = -1;
                                 ModLog.log("[SOLVER] -> SHOW (clock appeared), sequence=" + SOLVER.getSequenceSnapshot());
                         } else if (!isClock && wasClockPresent) {
                                 SOLVER.beginNewRound();
+                                stableTickCount = 0;
+                                lastSeenExpected = null;
+                                lastSeenTargetSlot = -1;
                                 ModLog.log("[SOLVER] -> REMEMBER (new round)");
                         }
                         wasClockPresent = isClock;
@@ -100,9 +119,13 @@ public class ChronomatronSolverMixin {
                                         && SOLVER.getState() == ChronomatronSolver.State.SHOW) {
 
                                 long now = System.currentTimeMillis();
+                                String expected = SOLVER.getExpectedColor();
 
-                                if (SOLVER.shouldAutoClickNow(now, MIN_CLICK_DELAY_MS)) {
-                                        String expected = SOLVER.getExpectedColor();
+                                if (expected == null) {
+                                        stableTickCount = 0;
+                                        lastSeenExpected = null;
+                                        lastSeenTargetSlot = -1;
+                                } else {
                                         int targetSlot = -1;
                                         for (int i = 9; i <= 37 && i < slots.size(); i++) {
                                                 ItemStack stack = slots.get(i).getStack();
@@ -112,14 +135,26 @@ public class ChronomatronSolverMixin {
                                                 }
                                         }
 
-                                        if (targetSlot != -1 && client.player != null && client.interactionManager != null) {
+                                        if (targetSlot != -1 && expected.equals(lastSeenExpected) && targetSlot == lastSeenTargetSlot) {
+                                                stableTickCount++;
+                                        } else {
+                                                stableTickCount = (targetSlot != -1) ? 1 : 0;
+                                        }
+                                        lastSeenExpected = expected;
+                                        lastSeenTargetSlot = targetSlot;
+
+                                        boolean stableEnough = stableTickCount >= REQUIRED_STABLE_TICKS;
+
+                                        if (targetSlot != -1 && stableEnough
+                                                        && SOLVER.shouldAutoClickNow(now, MIN_CLICK_DELAY_MS)
+                                                        && client.player != null && client.interactionManager != null) {
                                                 int syncId = screen.getScreenHandler().syncId;
                                                 client.interactionManager.clickSlot(syncId, targetSlot, 0, SlotActionType.PICKUP, client.player);
                                                 SOLVER.markAutoClicked(now);
-                                                // clickSlot bypasses our own onMouseClick Mixin (that hook only fires for
-                                                // real mouse-triggered clicks), so we must advance the solver ourselves -
-                                                // we know this click is correct since we specifically searched for it.
                                                 SOLVER.advance();
+                                                stableTickCount = 0;
+                                                lastSeenExpected = null;
+                                                lastSeenTargetSlot = -1;
                                                 ModLog.log("[AUTOCLICK] fired click on slot=" + targetSlot + " expected=" + expected
                                                                 + " -> solvedCount now " + SOLVER.getSolvedCount());
                                         }

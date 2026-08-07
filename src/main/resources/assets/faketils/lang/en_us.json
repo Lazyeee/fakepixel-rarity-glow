@@ -1,9 +1,9 @@
 {
-        "key.faketils.openconfig": "Open Rarity Glow Config",
-        "key.faketils.toggleglow": "Toggle Rarity Glow",
-        "category.faketils": "Fakepixel Rarity Glow",
+        "key.fakepixelrarityglow.openconfig": "Open Rarity Glow Config",
+        "key.fakepixelrarityglow.toggleglow": "Toggle Rarity Glow",
+        "category.fakepixelrarityglow": "Faketils",
 
-        "text.autoconfig.faketils.title": "Fakepixel Rarity Glow Config",
+        "text.autoconfig.faketils.title": "Faketils Config",
         "text.autoconfig.faketils.option.opacityPercent": "Glow Opacity (%)",
         "text.autoconfig.faketils.option.opacityPercent.@Tooltip": "How transparent the rarity glow overlay is, from 0 (invisible) to 100 (fully solid).",
         "text.autoconfig.faketils.option.debugMode": "Debug Mode",
@@ -19,6 +19,12 @@
 
         "text.autoconfig.faketils.option.goldenEnchantsEnabled": "Golden Max Enchants",
         "text.autoconfig.faketils.option.goldenEnchantsEnabled.@Tooltip": "Colors enchantment tooltip lines gold when they're at their maximum possible level.",
+
+        "text.autoconfig.faketils.option.fullBlockHitboxes": "Full Block Hitboxes",
+        "text.autoconfig.faketils.option.fullBlockHitboxes.@Tooltip": "Makes levers, buttons, glass panes, farmland, crops, cocoa (ripe only), and small mushrooms easier to click by expanding their hitbox to a full block.",
+
+        "text.autoconfig.faketils.option.disableVillagerTrades": "Disable Villager Trade Screen",
+        "text.autoconfig.faketils.option.disableVillagerTrades.@Tooltip": "Prevents the vanilla trade screen from opening when interacting with villagers/wandering traders. Workaround for a crash caused by a conflict between other installed mods. Safe to enable since fakepixel's real trading uses chest GUIs anyway.",
 
         "text.autoconfig.faketils.option.statBarsEnabled": "Enable Stat Bars",
         "text.autoconfig.faketils.option.statBarsEnabled.@Tooltip": "Replaces vanilla health/hunger/armor/xp with custom Skyblock stat bars.",

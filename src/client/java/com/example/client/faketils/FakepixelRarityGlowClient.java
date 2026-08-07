@@ -25,6 +25,7 @@ public void onInitializeClient() {
 System.out.println("[FakepixelRarityGlow] Client initialized!");
 
 StatBarsHud.register();
+VillagerTradeBlocker.register();
 
 ItemTooltipCallback.EVENT.register((stack, context, lines) -> {
 ModConfig config = AutoConfig.getConfigHolder(ModConfig.class).getConfig();

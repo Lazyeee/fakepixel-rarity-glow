@@ -29,6 +29,12 @@ public class ModConfig implements ConfigData {
     public boolean goldenEnchantsEnabled = true;
 
     @ConfigEntry.Gui.Tooltip
+    public boolean fullBlockHitboxes = false;
+
+    @ConfigEntry.Gui.Tooltip
+    public boolean disableVillagerTrades = false;
+
+    @ConfigEntry.Gui.Tooltip
     public boolean statBarsEnabled = true;
 
     @ConfigEntry.Gui.Tooltip
