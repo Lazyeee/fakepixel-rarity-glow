@@ -19,7 +19,7 @@ public class ScreenTitleDebugMixin {
         private static String lastLoggedState = "";
 
         private static boolean faketils$titleDebugOn() {
-                return FakepixelRarityGlow.CONFIG.verboseDebugLogging;
+                return FakepixelRarityGlow.CONFIG.debug.verboseDebugLogging;
         }
 
         @Inject(method = "init", at = @At("TAIL"))

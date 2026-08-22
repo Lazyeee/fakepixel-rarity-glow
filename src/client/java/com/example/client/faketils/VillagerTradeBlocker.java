@@ -19,7 +19,7 @@ public class VillagerTradeBlocker {
 
     public static void register() {
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (FakepixelRarityGlow.CONFIG == null || !FakepixelRarityGlow.CONFIG.disableVillagerTrades) {
+            if (FakepixelRarityGlow.CONFIG == null || !FakepixelRarityGlow.CONFIG.qol.disableVillagerTrades) {
                 return ActionResult.PASS;
             }
 

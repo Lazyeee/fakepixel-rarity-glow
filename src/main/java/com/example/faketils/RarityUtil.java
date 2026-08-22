@@ -28,7 +28,7 @@ public class RarityUtil {
 
 	public static int getRarityColor(ItemStack stack) {
 		ModConfig config = AutoConfig.getConfigHolder(ModConfig.class).getConfig();
-		if (!config.glowEnabled) return 0;
+		if (!config.visual.glowEnabled) return 0;
 
 		if (stack.isEmpty()) return 0;
 
@@ -68,7 +68,7 @@ public class RarityUtil {
 
 	private static int applyAlpha(int rgb) {
 		ModConfig config = AutoConfig.getConfigHolder(ModConfig.class).getConfig();
-		int alphaByte = (int) (config.opacityPercent / 100.0 * 255);
+		int alphaByte = (int) (config.visual.opacityPercent / 100.0 * 255);
 		return (alphaByte << 24) | rgb;
 	}
 

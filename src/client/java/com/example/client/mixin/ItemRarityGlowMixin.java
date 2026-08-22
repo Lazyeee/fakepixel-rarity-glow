@@ -14,7 +14,7 @@ import com.example.faketils.FakepixelRarityGlow;
 public class ItemRarityGlowMixin {
 
 private static boolean faketils$rarityDebugOn() {
-return FakepixelRarityGlow.CONFIG.verboseDebugLogging;
+return FakepixelRarityGlow.CONFIG.debug.verboseDebugLogging;
 }
 
 @Inject(method = "drawItem(Lnet/minecraft/item/ItemStack;II)V", at = @At("HEAD"))

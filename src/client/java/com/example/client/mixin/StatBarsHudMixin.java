@@ -19,21 +19,21 @@ public class StatBarsHudMixin {
 
                 StatBarsHud.onActionBar(message.getString());
 
-                if (FakepixelRarityGlow.CONFIG.statBarsEnabled) {
+                if (FakepixelRarityGlow.CONFIG.visual.statBarsEnabled) {
                         ci.cancel();
                 }
         }
 
         @Inject(method = "renderStatusBars", at = @At("HEAD"), cancellable = true)
         private void faketils$hideStatusBars(net.minecraft.client.gui.DrawContext context, CallbackInfo ci) {
-                if (FakepixelRarityGlow.CONFIG.statBarsEnabled) {
+                if (FakepixelRarityGlow.CONFIG.visual.statBarsEnabled) {
                         ci.cancel();
                 }
         }
 
         @Inject(method = "renderExperienceBar", at = @At("HEAD"), cancellable = true)
         private void faketils$hideExp(net.minecraft.client.gui.DrawContext context, int x, CallbackInfo ci) {
-                if (FakepixelRarityGlow.CONFIG.statBarsEnabled) {
+                if (FakepixelRarityGlow.CONFIG.visual.statBarsEnabled) {
                         ci.cancel();
                 }
         }
