@@ -6,11 +6,25 @@
                 "ItemRarityGlowMixin",
                 "HotbarRarityGlowMixin",
                 "ChronomatronSolverMixin",
-                "ChronomatronDebugMixin",
                 "ScreenTitleDebugMixin",
                 "SuperpairsSolverMixin",
                 "StatBarsHudMixin",
-                "FullBlockHitboxMixin"
+                "FullBlockHitboxMixin",
+                "HudEditMouseMixin",
+                "HudEditCrosshairMixin",
+                "HudEditInputBlockMixin",
+                "HudEditDragMixin",
+                "TooltipPositionMixin",
+                "TooltipWrapMixin",
+                "TooltipScrollCaptureMixin",
+                "TooltipScrollRenderMixin",
+                "HandledScreenFocusedSlotAccessor",
+                "CopyNbtButtonMixin",
+                "CopyNbtInterceptMixin",
+                "EmptyOffhandInteractMixin",
+                "WorldRendererBufferBuildersAccessor",
+                "AccessoryPanelTestMixin",
+                "AccessoryPanelWheelMixin"
         ],
         "injectors": {
                 "defaultRequire": 1
